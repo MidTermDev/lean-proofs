@@ -1,0 +1,62 @@
+name: Build and test the Lean proof checker image
+
+on:
+  push:
+    branches: [ci/checker-image-v1]
+    paths: [.github/workflows/checker-env.yml]
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: checker-env-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'MidTermDev/lean-proofs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RECIPE: lean-4.36.0-kit-0.2.0
+      REPOSITORY: ghcr.io/midtermdev/lean-proof-env
+    steps:
+      - name: Check out the public recipe and tests
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Build the checker
+        shell: bash
+        run: |
+          image="$REPOSITORY:$RECIPE-$GITHUB_SHA"
+          docker build --platform linux/amd64 \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -t "$image" "checker/env/$RECIPE"
+          echo "LPM_IMAGE=$image" >> "$GITHUB_ENV"
+      - name: Verify the offline tools and container isolation
+        shell: bash
+        run: |
+          docker run --rm --pull never --network none --user 65534:65534 --read-only \
+            --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev \
+            "$LPM_IMAGE" sh -ec '
+              lean --version | grep -F "version 4.36.0"
+              for cmd in lake leanexport leanchecker nanoda_bin con-ron node; do command -v "$cmd"; done
+              for lib in Kit Spec; do test -r "/opt/env/kit/.lake/build/lib/lean/$lib.olean"; done'
+          bash checker/test/isolation.sh
+      - name: Publish the tested image and record its immutable reference
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          export DOCKER_CONFIG
+          DOCKER_CONFIG="$(mktemp -d)"
+          trap 'docker logout ghcr.io >/dev/null 2>&1 || true; rm -rf -- "$DOCKER_CONFIG"' EXIT
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          unset GHCR_TOKEN
+          docker push "$LPM_IMAGE"
+          ref="$(docker image inspect --format '{{index .RepoDigests 0}}' "$LPM_IMAGE")"
+          [[ "$ref" == "$REPOSITORY"@sha256:* && "${ref##*:}" =~ ^[a-f0-9]{64}$ ]]
+          docker manifest inspect "$ref" >/dev/null
+          printf 'Tested image for `%s`\n\n`%s`\n' "$GITHUB_SHA" "$ref" >> "$GITHUB_STEP_SUMMARY"
