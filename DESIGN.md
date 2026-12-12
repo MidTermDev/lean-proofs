@@ -1,4 +1,6 @@
-# Lean Farms: design (v1)
+# Lean Proofs design (v1)
+
+This branch records an earlier proof export design under the Lean Farms name. For the current interface and submission status, see the [Lean Proofs guide](https://github.com/Lean-Client/lean-proofs).
 
 Lean Farms is one product with two parts: a **directory** of Solana programs ranked by what is proven about them
 (§9, the front page), and the **proof bounties** that pay for those proofs (§1 to §7; first built under the name
@@ -14,7 +16,7 @@ and on devnet (M3: 50 checks; addresses in `devnet.json`). Not yet: the adversar
 encodings, hashes, the checker's formats and API) as they are on `main`. Where the build differs from the first
 design, the text below says what was built and why (marked *As built*).
 
-Repository: `MidTermDev/lean-farms` (until 2026-12-09 `lean-proof-market`). App: `farms.leanclient.app` (and `proofs.leanclient.app`, the same app). Devnet first; mainnet
+The [Lean-Client/lean-proofs repository](https://github.com/Lean-Client/lean-proofs) hosts the [program directory](https://proofs.leanclient.app). Earlier repository names included `lean-farms` and `lean-proof-market`. Devnet first, with mainnet
 later, deployed from a fresh wallet the owner funds.
 
 ---
