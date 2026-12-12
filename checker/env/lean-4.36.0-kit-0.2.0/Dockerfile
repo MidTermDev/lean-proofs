@@ -19,10 +19,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
  && rm -rf /var/lib/apt/lists/* && git config --system safe.directory '*'
 COPY --from=lean /opt/lean /opt/lean
 ENV PATH=/opt/lean/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME=/tmp
-RUN git clone -q https://github.com/MidTermDev/lean-solana-kit /opt/env/kit && cd /opt/env/kit \
+RUN git clone -q https://github.com/Lean-Client/lean-solana-kit /opt/env/kit && cd /opt/env/kit \
  && git checkout -q "$KIT_REV" && LEAN_NUM_THREADS=4 nice -n 19 lake build Kit Spec \
  && rm -rf .git .lake/packages/*/.git/objects/pack/*.pack.tmp \
  && chmod -R a+rX,go-w /opt/env
-LABEL org.opencontainers.image.source=https://github.com/MidTermDev/lean-proof-market
+LABEL org.opencontainers.image.source=https://github.com/Lean-Client/lean-proofs
 LABEL org.opencontainers.image.description="Lean Proof Market checker environment: Lean 4.36.0, lean-solana-kit v0.2.0"
 WORKDIR /job

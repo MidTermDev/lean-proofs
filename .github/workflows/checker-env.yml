@@ -15,12 +15,12 @@ concurrency:
 
 jobs:
   publish:
-    if: github.repository == 'MidTermDev/lean-proofs'
+    if: github.repository == 'Lean-Client/lean-proofs'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       RECIPE: lean-4.36.0-kit-0.2.0
-      REPOSITORY: ghcr.io/midtermdev/lean-proof-env
+      REPOSITORY: ghcr.io/lean-client/lean-proof-env
     steps:
       - name: Check out the public recipe and tests
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5

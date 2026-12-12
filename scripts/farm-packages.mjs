@@ -134,7 +134,7 @@ ${s.text}
 This is a source-level statement. \`program.so\` is the build that source compiles to (${readFileSync(join(root, 'farm/build/lean_farms.so')).length} bytes), pinned so
 that the directory can compare it with the program on chain; that the build does what the source says is tested, not
 proven, and this statement does not claim it. The standard's files (\`Bounty/FarmSafety*\`) are the pinned ones; what
-they assume and what they leave out is in farm/standard/README.md of https://github.com/MidTermDev/lean-farms.
+they assume and what they leave out is in farm/standard/README.md of https://github.com/Lean-Client/lean-proofs.
 `);
   const top = slot === 'P4' ? 'Exit' : 'Safety', sol = join(out, `${slot}-solution`);
   for (const f of closure(top)) put(join(sol, 'Solution', f), proofFiles[f]);

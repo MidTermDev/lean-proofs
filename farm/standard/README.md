@@ -43,7 +43,7 @@ Pin them by hash; a claim is a theorem whose statement is `FarmSafety.Pn <progra
 | `FarmSafety/Standard.lean` | the adapter and the seven slots `P1` … `P7` |
 | `FarmSafety.lean` | imports the two |
 
-They depend on [lean-solana-kit](https://github.com/MidTermDev/lean-solana-kit) v0.2.0 (`Kit`, and `Spec` for the
+They depend on [lean-solana-kit](https://github.com/Lean-Client/lean-solana-kit) v0.2.0 (`Kit`, and `Spec` for the
 sBPF semantics) and on Lean 4.36.
 
 ## What a slot is about

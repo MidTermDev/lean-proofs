@@ -1,6 +1,6 @@
 [
  {"name": "lean-4.36.0-kit-0.2.0",
-  "image": "ghcr.io/midtermdev/lean-proof-env:lean-4.36.0-kit-0.2.0",
+  "image": "ghcr.io/lean-client/lean-proof-env:lean-4.36.0-kit-0.2.0",
   "digest": "sha256:9266e94ff451852663e4c70400ead57910aed9d19ec289784c7f5ed116c8648a",
   "digest_kind": "local image id (docker build on the devnet checker host); replaced by the registry digest once CI pushes the image",
   "contents": {"lean": "4.36.0 (official release, lean-4.36.0-linux.tar.zst sha256 2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb)",

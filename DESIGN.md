@@ -16,7 +16,7 @@ and on devnet (M3: 50 checks; addresses in `devnet.json`). Not yet: the adversar
 encodings, hashes, the checker's formats and API) as they are on `main`. Where the build differs from the first
 design, the text below says what was built and why (marked *As built*).
 
-Repository: `MidTermDev/lean-proofs` (before 2026-12-09 `lean-proof-market`, then for a day `lean-farms`; the old names redirect). App: `proofs.leanclient.app` (`farms.leanclient.app` sends there, §9.15). Devnet first; mainnet
+Repository: `Lean-Client/lean-proofs` (before 2026-12-09 `lean-proof-market`, then for a day `lean-farms`; the old names redirect). App: `proofs.leanclient.app` (`farms.leanclient.app` sends there, §9.15). Devnet first; mainnet
 later, deployed from a fresh wallet the owner funds.
 
 ---
@@ -597,7 +597,7 @@ bounty.json            required: {"version":1, "env":"<name>", "cluster":"mainne
   file must equal it).
 
 **Checker environment** (`env`): an OCI image built by CI from `checker/env/<name>/Dockerfile` and pushed to
-`ghcr.io/midtermdev/lean-proof-env`; `env_hash` = the 32 bytes of its `sha256:` digest. *Until CI pushes it*,
+`ghcr.io/lean-client/lean-proof-env`; `env_hash` = the 32 bytes of its `sha256:` digest. *Until CI pushes it*,
 `checker/envs.json` holds the local image ID of the image built on the devnet checker host, and the CI workflow
 waits in `checker/env/ci.yml` (to move to `.github/workflows/`). It contains the official Lean
 release (tarball sha256 pinned), Node (for the kit's `spec-gen.mjs`), and a prebuilt, read-only Lake workspace with the

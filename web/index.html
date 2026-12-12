@@ -438,9 +438,9 @@
         <div class="card panel" id="assumptions"><h3><span class="tag">limits</span>What a proof assumes, and what it does not cover</h3>
           <p>A proof here is a theorem about a statement, under stated assumptions. It is not an audit and not a promise about a protocol.</p>
           <ul>
-            <li><b>The sBPF model.</b> Bytecode statements speak of the program's instructions under lean-solana-kit's model of sBPF v3. The model is tested against the Agave validator, not proven equal to it, and has no compute meter. <a href="https://github.com/MidTermDev/lean-solana-kit/blob/main/Spec/Sbpf.lean" target="_blank" rel="noopener">The model</a></li>
-            <li><b>The SPL Token specification.</b> What a token transfer does is taken from a specification of the token program, not from that program's own bytecode. <a href="https://github.com/MidTermDev/lean-solana-kit/blob/main/Kit/Token.lean" target="_blank" rel="noopener">The token call specifications</a></li>
-            <li><b>The runtime's behaviour at a cross-program call.</b> How accounts are handed to a called program and what comes back is assumed as the kit states it. <a href="https://github.com/MidTermDev/lean-solana-kit/blob/main/Spec/Cpi.lean" target="_blank" rel="noopener">The CPI assumptions</a></li>
+            <li><b>The sBPF model.</b> Bytecode statements speak of the program's instructions under lean-solana-kit's model of sBPF v3. The model is tested against the Agave validator, not proven equal to it, and has no compute meter. <a href="https://github.com/Lean-Client/lean-solana-kit/blob/main/Spec/Sbpf.lean" target="_blank" rel="noopener">The model</a></li>
+            <li><b>The SPL Token specification.</b> What a token transfer does is taken from a specification of the token program, not from that program's own bytecode. <a href="https://github.com/Lean-Client/lean-solana-kit/blob/main/Kit/Token.lean" target="_blank" rel="noopener">The token call specifications</a></li>
+            <li><b>The runtime's behaviour at a cross-program call.</b> How accounts are handed to a called program and what comes back is assumed as the kit states it. <a href="https://github.com/Lean-Client/lean-solana-kit/blob/main/Spec/Cpi.lean" target="_blank" rel="noopener">The CPI assumptions</a></li>
             <li><b>The statement itself.</b> A proof establishes exactly its statement, with the adapter the protocol supplied (which account is the vault, how a position is read). Read the statement: each property links to it.</li>
           </ul>
           <p><b>Not covered:</b> price risk; the tokens themselves (a freeze authority can lock a vault, a mint authority can dilute, Token-2022 extensions can take or block transfers: the page shows these for the mints someone named, and cannot know it was shown every mint); other programs a protocol calls, beyond what the statements assume; whether the adapter is the right one; front ends; keys; the validator software; and anything else outside the statements listed on a program's page.</p>
@@ -569,7 +569,7 @@
     <span>Lean Proofs · open source · proofs checked by Lean's kernel and nanoda</span>
     <nav aria-label="More">
       <a href="/#read">How to read this</a>
-      <a href="https://github.com/MidTermDev/lean-proofs" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/Lean-Client/lean-proofs" target="_blank" rel="noopener">GitHub</a>
       <a href="https://amm.leanclient.app" target="_blank" rel="noopener">Lean AMM</a>
       <a href="https://leanclient.app/verify" target="_blank" rel="noopener">Lean Verify</a>
       <a href="https://leanclient.app/" target="_blank" rel="noopener">Lean Client</a>

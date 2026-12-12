@@ -3,7 +3,7 @@
  "packagesDir": ".lake/packages",
  "packages": [
   {
-   "url": "https://github.com/MidTermDev/lean-solana-kit",
+   "url": "https://github.com/Lean-Client/lean-solana-kit",
    "type": "git",
    "subDir": null,
    "scope": "",
