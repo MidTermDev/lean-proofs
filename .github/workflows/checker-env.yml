@@ -43,7 +43,12 @@ jobs:
             "$LPM_IMAGE" sh -ec '
               lean --version | grep -F "version 4.36.0"
               for cmd in lake leanexport leanchecker nanoda_bin con-ron node; do command -v "$cmd"; done
-              for lib in Kit Spec; do test -r "/opt/env/kit/.lake/build/lib/lean/$lib.olean"; done'
+              cd /opt/env/kit/.lake/build/lib/lean
+              test -s Kit.olean
+              # The pinned kit lists individual Spec modules in lakefile.toml.
+              for module in Alu32 Auto AutoMem Callee Calls Cpi CpiSees Far Halts Insns KeyEq Layout Lemmas Loops MulDiv Refine RefinesOn Sbpf SkipCall Tactics ZeroWords; do
+                test -s "Spec/$module.olean" || { echo "Missing Spec.$module"; exit 1; }
+              done'
           bash checker/test/isolation.sh
       - name: Publish the tested image and record its immutable reference
         env:
